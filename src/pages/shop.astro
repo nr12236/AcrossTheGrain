@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { products } from '../data/products';
+
+const categories = ['All pieces', 'Kitchen', 'Boxes', 'Instruments'];
+---
+
+<BaseLayout title="Shop the collection" description="Browse handcrafted wooden pieces by Across The Grain. Inquire about custom knives, jewelry boxes, and instruments.">
+  <section class="shop-hero">
+    <div class="shell shop-heading">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> THE COLLECTION</span>
+        <h1>Pieces worth <em>keeping.</em></h1>
+        <p>A small look at what we make. Each piece is unique, and custom ideas are always welcome.</p>
+      </div>
+      <span class="shop-index">01 — 05<br />HANDMADE OBJECTS</span>
+    </div>
+  </section>
+
+  <section class="shop-section">
+    <div class="shell">
+      <div class="shop-toolbar">
+        <div class="filters" role="group" aria-label="Filter products">
+          {categories.map((category, index) => <button type="button" class:list={['filter', { active: index === 0 }]} data-filter={category} aria-pressed={index === 0 ? 'true' : 'false'}>{category}</button>)}
+        </div>
+        <span class="result-count" aria-live="polite">Showing all {products.length} pieces</span>
+      </div>
+
+      <div class="product-grid shop-grid">
+        {products.map((product, index) =>
+          <article class="product-card" data-category={product.category}>
+            <div class="product-image">
+              <img src={product.image} alt={product.alt} loading={index < 3 ? 'eager' : 'lazy'} />
+              <span class="product-number">0{index + 1}</span>
+            </div>
+            <div class="product-meta"><span>{product.category}</span><span>ONE OF A KIND</span></div>
+            <h2>{product.name}</h2>
+            <p>{product.detail}</p>
+            <div class="purchase-row">
+              <div class="demo-price"><strong>${product.price.toLocaleString()}</strong><span>Sample price</span></div>
+              <button class="buy-button" type="button" data-buy={product.name} data-price={product.price}>Buy now <span aria-hidden="true">↗</span></button>
+            </div>
+            <a class="inquire-link" href={`mailto:Nich@Across-The-Grain.com?subject=${encodeURIComponent(`Inquiry about ${product.name}`)}`}>Inquire about this piece <span aria-hidden="true">↗</span></a>
+          </article>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <dialog class="checkout-dialog" aria-labelledby="checkout-title">
+    <form method="dialog"><button class="dialog-close" aria-label="Close checkout preview">×</button></form>
+    <span class="eyebrow">CHECKOUT PREVIEW</span>
+    <h2 id="checkout-title">This is a demo shop.</h2>
+    <p><strong data-dialog-product></strong> is shown with a sample price of <strong data-dialog-price></strong>. Checkout is not connected yet.</p>
+    <a class="button button-dark" data-dialog-inquiry href="mailto:Nich@Across-The-Grain.com">Ask about this piece <span aria-hidden="true">↗</span></a>
+  </dialog>
+
+  <section class="custom-cta"><div class="shell custom-cta-inner"><div><span class="eyebrow">YOUR IDEA, OUR HANDS</span><h2>Dreaming up something <em>different?</em></h2><p>Tell us what you have in mind and let’s see what we can make together.</p></div><a class="button button-dark" href="mailto:Nich@Across-The-Grain.com?subject=Custom%20piece%20inquiry">Start a conversation <span aria-hidden="true">↗</span></a></div></section>
+
+  <style>
+    .purchase-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 20px; }
+    .demo-price { display: flex; flex-direction: column; gap: 3px; }
+    .demo-price strong { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 500; line-height: 1; }
+    .demo-price span { color: #7a857b; font-size: 10px; letter-spacing: .06em; }
+    .buy-button { min-height: 42px; border: 0; background: #273d31; color: white; cursor: pointer; font-size: 12px; font-weight: 700; padding: 0 16px; white-space: nowrap; }
+    .buy-button:hover, .buy-button:focus-visible { background: #365440; }
+    .buy-button span { margin-left: 12px; }
+    .checkout-dialog { width: min(100% - 32px, 430px); border: 0; padding: 42px; background: #f6f4ee; color: #263328; box-shadow: 0 20px 70px #18291f45; }
+    .checkout-dialog::backdrop { background: #18291f99; }
+    .checkout-dialog h2 { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 400; line-height: 1.1; margin: 18px 0; }
+    .checkout-dialog p { color: #617065; line-height: 1.7; margin: 0 0 26px; }
+    .dialog-close { position: absolute; top: 14px; right: 17px; border: 0; background: transparent; color: #263328; cursor: pointer; font-size: 30px; line-height: 1; }
+    @media (max-width: 650px) { .purchase-row { align-items: flex-start; flex-direction: column; gap: 13px; } .buy-button { width: 100%; } .checkout-dialog { padding: 32px 24px; } }
+  </style>
+
+  <script>
+    const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-category]');
+    const count = document.querySelector<HTMLElement>('.result-count');
+
+    filters.forEach((filter) => filter.addEventListener('click', () => {
+      const selected = filter.dataset.filter;
+      filters.forEach((item) => {
+        const active = item === filter;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = selected === 'All pieces' || card.dataset.category === selected;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (count) count.textContent = `Showing ${visible} ${visible === 1 ? 'piece' : 'pieces'}`;
+    }));
+
+    const dialog = document.querySelector<HTMLDialogElement>('.checkout-dialog');
+    document.querySelectorAll<HTMLButtonElement>('[data-buy]').forEach((button) => button.addEventListener('click', () => {
+      if (!dialog) return;
+      const product = button.dataset.buy ?? '';
+      const price = Number(button.dataset.price ?? 0);
+      const productLabel = dialog.querySelector<HTMLElement>('[data-dialog-product]');
+      const priceLabel = dialog.querySelector<HTMLElement>('[data-dialog-price]');
+      const inquiry = dialog.querySelector<HTMLAnchorElement>('[data-dialog-inquiry]');
+      if (productLabel) productLabel.textContent = product;
+      if (priceLabel) priceLabel.textContent = `$${price.toLocaleString()}`;
+      if (inquiry) inquiry.href = `mailto:Nich@Across-The-Grain.com?subject=${encodeURIComponent(`Inquiry about ${product}`)}`;
+      dialog.showModal();
+    }));
+  </script>
+</BaseLayout>

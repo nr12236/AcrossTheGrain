@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { products } from '../data/products';
+const featured = [products[2], products[0], products[4]];
+---
+<BaseLayout title="Handmade wood creations" description="Discover custom wood creations by Across The Grain, from keepsake boxes to instruments and kitchen pieces.">
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy"><span class="eyebrow"><span class="dot"></span> HANDCRAFTED WOOD CREATIONS</span><h1>Made by hand.<br /><em>Meant to be kept.</em></h1><p>One of a kind wooden pieces that bring character, craft, and a little more meaning into everyday life.</p><div class="hero-actions"><a class="button button-dark" href="/shop/">Explore the shop <span aria-hidden="true">↗</span></a><a class="text-link" href="#story">The story behind the work <span aria-hidden="true">→</span></a></div><div class="hero-note"><span class="note-line"></span><span>Unique pieces. Thoughtfully made.</span></div></div>
+      <div class="hero-visual"><img src="/images/maple-walnut-box.jpg" alt="Handcrafted curly maple and black walnut jewelry box" /><span class="visual-caption">01 / MADE WITH PURPOSE</span><div class="hero-stamp"><span>MADE</span><strong>✳</strong><span>BY HAND</span></div></div>
+    </div>
+  </section>
+  <section class="intro-strip"><div class="shell intro-inner"><span>THE BEAUTY IS IN THE DETAILS</span><span class="asterisk">✳</span><p>From the first grain to the final finish, every piece has a story to tell.</p></div></section>
+  <section class="section collection-section"><div class="shell"><div class="section-heading"><div><span class="eyebrow">A FEW FAVORITES</span><h2>Objects with <em>a story.</em></h2></div><a class="text-link" href="/shop/">View all pieces <span aria-hidden="true">↗</span></a></div><div class="product-grid featured-grid">{featured.map((product, index) => <article class="product-card"><a class="product-image" href="/shop/"><img src={product.image} alt={product.alt} loading="lazy" /><span class="image-arrow" aria-hidden="true">↗</span></a><div class="product-meta"><span>{product.category}</span><span>0{index + 1}</span></div><h3>{product.name}</h3></article>)}</div></div></section>
+  <section class="story-section" id="story"><div class="shell story-grid"><div class="story-image"><img src="/images/box-detail.jpg" alt="Detail of a handmade wood box" loading="lazy" /></div><div class="story-copy"><span class="eyebrow">THE THOUGHT BEHIND THE WORK</span><h2>Wood has a way of <em>telling its own story.</em></h2><p>Across The Grain creates meaningful custom pieces that reflect the people who will use them. Each project starts with an idea and becomes something personal, practical, and made to last.</p><a class="button button-light" href="mailto:Nich@Across-The-Grain.com?subject=Custom%20woodworking%20inquiry">Have something in mind? <span aria-hidden="true">↗</span></a></div></div></section>
+</BaseLayout>

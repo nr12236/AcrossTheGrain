@@ -1,0 +1,36 @@
+---
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} | Across The Grain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label="Across The Grain home"><span class="brand-mark">ATG<span class="brand-spark">✳</span></span><span class="brand-name">ACROSS <em>THE</em> GRAIN</span></a>
+        <nav aria-label="Main navigation">
+          <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Home</a>
+          <a href="/shop/" aria-current={currentPath.startsWith('/shop') ? 'page' : undefined}>Shop</a>
+          <a href="/#story">Our story</a>
+        </nav>
+        <a class="header-contact" href="mailto:Nich@Across-The-Grain.com?subject=Across%20The%20Grain%20inquiry">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="shell footer-inner"><div><a class="footer-brand" href="/">Across The Grain<span>✳</span></a><p>Built by hand. Made to last.</p></div><div><span class="footer-label">EXPLORE</span><a href="/shop/">Shop the collection</a><a href="/#story">Our story</a></div><div><span class="footer-label">SAY HELLO</span><a href="mailto:Nich@Across-The-Grain.com">Nich@Across-The-Grain.com</a><a href="https://www.across-the-grain.com/gallery/" target="_blank" rel="noopener noreferrer">Original gallery ↗</a></div></div>
+      <div class="shell footer-bottom"><span>© {new Date().getFullYear()} Across The Grain · Concept demo</span><span>Handcrafted with intention.</span></div>
+    </footer>
+  </body>
+</html>

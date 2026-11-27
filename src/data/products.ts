@@ -1,0 +1,42 @@
+export const products = [
+  {
+    name: 'Handcrafted Bread Knives',
+    category: 'Kitchen',
+    detail: 'A small everyday tool with a beautiful wooden handle.',
+    price: 48,
+    image: '/images/bread-knives.jpg',
+    alt: 'Handcrafted wooden bread knives from the Across The Grain gallery',
+  },
+  {
+    name: 'Mulberry & Black Walnut Bread Knife',
+    category: 'Kitchen',
+    detail: 'Contrasting woods make each handle its own little statement.',
+    price: 58,
+    image: '/images/walnut-knife.jpg',
+    alt: 'Mulberry and black walnut bread knives',
+  },
+  {
+    name: 'Curly Maple & Black Walnut Jewelry Box',
+    category: 'Boxes',
+    detail: 'A keepsake box made to hold the things that matter.',
+    price: 180,
+    image: '/images/maple-walnut-box.jpg',
+    alt: 'Curly maple and black walnut jewelry box',
+  },
+  {
+    name: 'Spalted River Birch Jewelry Box',
+    category: 'Boxes',
+    detail: 'Natural figure and careful joinery in a one of a kind piece.',
+    price: 165,
+    image: '/images/birch-box.jpg',
+    alt: 'Spalted river birch jewelry box',
+  },
+  {
+    name: 'Royal Ebony T-Style Electric Guitar',
+    category: 'Instruments',
+    detail: 'An expressive custom instrument built with a maker’s touch.',
+    price: 950,
+    image: '/images/guitar.jpg',
+    alt: 'Royal Ebony T-Style electric guitar',
+  },
+] as const;
